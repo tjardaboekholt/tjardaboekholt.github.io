@@ -77,6 +77,7 @@
   ol.pubs a.t:hover{color:var(--accent);text-decoration:none}
   ol.pubs .au{color:var(--mute);font-size:14.5px}
   ol.pubs .au b{color:var(--ink);font-weight:500}
+  h3.sub{margin:40px 0 4px;font-size:24px;color:var(--ink)}
   ol.pubs .j{font-family:var(--mono);color:var(--faint);font-size:12.5px}
   .more{margin-top:26px;font-family:var(--mono);font-size:14px}
 
@@ -111,6 +112,12 @@
   #lb .nav{position:absolute;top:50%;font-size:40px;color:var(--mute);background:none;border:none;cursor:pointer;padding:10px}
   #lb .prev{left:8px} #lb .next{right:8px}
 
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stats div{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:20px}
+  .stats b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;color:var(--accent);line-height:1}
+  .stats span{font-size:14px;color:var(--mute)}
+  ul.plain{padding-left:18px;color:var(--mute);font-size:15.5px}
+  ul.plain li{margin:8px 0}
   /* media */
   .media{display:grid;grid-template-columns:1fr 1fr;gap:48px}
   .media ul{list-style:none;padding:0;margin:0}
@@ -126,6 +133,7 @@
     .code{grid-template-columns:1fr}
     ol.pubs li{grid-template-columns:1fr;gap:4px}
     .media{grid-template-columns:1fr;gap:28px}
+    .stats{grid-template-columns:1fr 1fr}
     #lb .box{grid-template-columns:1fr;gap:16px}
     #lb .pic img{max-height:50vh}
     .caption{display:none}
@@ -142,6 +150,7 @@
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#software">Software</a></li>
     <li><a href="#publications">Publications</a></li>
+    <li><a href="#teaching">Teaching</a></li>
     <li><a href="#media">Media</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -150,7 +159,7 @@
 <header>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="hero-text">
-    <div class="kicker">Computational astrophysics</div>
+    <div class="kicker">Marie Skłodowska-Curie fellow · University of Amsterdam</div>
     <h1>Tjarda Boekholt</h1>
     <p>I build precise numerical tools to follow chaos, tides and collisions in gravitational systems: from comets and moons to triple stars and star clusters.</p>
   </div>
@@ -166,18 +175,23 @@
     <div>
       <p class="lead">Many systems in the Universe are gravitationally chaotic: tiny differences grow exponentially until the future becomes effectively unpredictable. My research asks how far we can trust our simulations of such systems, and what really happens when bodies get close enough to tidally deform, collide or break apart.</p>
       <p>My main research areas are computational N-body methods and the dynamical evolution of planetary and dense stellar systems. I develop N-body codes that range from arbitrary-precision integrators, which give converged solutions to chaotic problems, to fast integrators that evolve orbits, spins and body shapes together.</p>
-      <p>I studied astronomy at Leiden Observatory (BSc 2009, MSc 2011) and stayed there for my PhD, <em>Chaotic Dynamics in N-body Systems</em> (2015), with Prof. Simon Portegies Zwart as promotor and Prof. Douglas Heggie as co-promotor. I then joined the Theory and Star Formation Group at the University of Concepción in Chile, followed by an FCT fellowship in Portugal with Prof. Alexandre Correia at the Universities of Aveiro and Coimbra. At the Rudolf Peierls Centre for Theoretical Physics in Oxford I worked on the ERC project GalNuc with Prof. Bence Kocsis, and I have also been at NASA Ames Research Center.</p>
+      <p>Since September 2025 I am a Marie Skłodowska-Curie fellow at the Anton Pannekoek Institute for Astronomy, University of Amsterdam, hosted by Prof. Silvia Toonen, with the project <em>PlaneTS: Planets with Tides and Seasons</em>. Before that I was a NASA Postdoctoral Program fellow at NASA Ames Research Center with Prof. Jack Lissauer (2024–2025), and a postdoc at the Rudolf Peierls Centre for Theoretical Physics in Oxford with Prof. Bence Kocsis (2020–2023), working on dynamical formation channels of gravitational-wave sources in AGN. Earlier I worked on tidal dynamics and chaos in planetary systems with Prof. Alexandre Correia in Coimbra and Aveiro (2017–2020), and on the formation of massive black hole seeds at the University of Concepción, Chile (2016–2017).</p>
+      <p>I studied astronomy at Leiden, where my MSc project became the arbitrary-precision N-body code Brutus, and where I obtained my PhD, <em>Chaotic Dynamics in N-body Systems</em> (2015), with Prof. Simon Portegies Zwart as promotor and Prof. Douglas Heggie as co-promotor.</p>
       <p>In Amsterdam I chair the weekly <em>Binaries and Triples</em> group meeting.</p>
     </div>
     <div class="facts">
       <img class="portrait" src="tjarda.jpg" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_crop_732/public/user_photos/tjarda_boekholt_0.jpg?itok=u4JXU9gP'" alt="Portrait of Tjarda Boekholt">
       <dl>
+      <dt>Now</dt>
+      <dd>MSCA fellow, University of Amsterdam (2025–)</dd>
+      <dt>Previously</dt>
+      <dd>NASA Ames (NPP fellow, 2024–25) · Oxford (2020–23) · Coimbra (2019–20) · Aveiro (FCT fellow, 2017–19) · Concepción (2016–17)</dd>
       <dt>Education</dt>
-      <dd>BSc &amp; MSc Astronomy, Leiden (2009, 2011)<br>PhD, Leiden (2015)</dd>
-      <dt>Positions</dt>
-      <dd>Univ. of Concepción · Univ. of Aveiro &amp; Coimbra · Univ. of Oxford · NASA Ames</dd>
-      <dt>Awards &amp; fellowships</dt>
-      <dd>FONDECYT · FCT · Humboldt · CIDMA Young Doctor Award</dd>
+      <dd>PhD (2015), MSc, BSc Astronomy · Leiden</dd>
+      <dt>Grants &amp; awards</dt>
+      <dd>MSCA Postdoctoral Fellowship · NASA ROSES Emerging Worlds (co-I) · NASA Postdoctoral Program · FCT Fellowship · Gravity Research Foundation Honorable Mention (2023) · CIDMA Young Doctor Award (2018) · Wim Nieuwpoort Award (2014)</dd>
+      <dt>Publications</dt>
+      <dd>40 refereed papers · &gt;1,400 citations · h-index 21</dd>
       <dt>Interests</dt>
       <dd class="tags"><span>computational astrophysics</span><span>stellar dynamics</span><span>planetary dynamics</span><span>chaos</span><span>gravitational-wave sources</span><span>binaries &amp; triples</span><span>Solar System</span><span>star cluster formation</span></dd>
       </dl>
@@ -192,22 +206,27 @@
     <div class="card" style="--c:var(--accent)">
       <div class="tag">Chaos &amp; precision</div>
       <h3>How reliable are N-body simulations?</h3>
-      <p>Using arbitrary-precision integration to obtain converged solutions to chaotic few-body problems, and to measure how often nature itself is irreversible, in some cases down to the Planck length.</p>
+      <p>Using arbitrary-precision integration to obtain converged solutions to chaotic few-body problems, and to measure how often nature itself is irreversible, in some cases down to the Planck length. Punctuated chaos makes some systems fundamentally indeterministic.</p>
     </div>
     <div class="card" style="--c:var(--a2)">
-      <div class="tag">Tides</div>
-      <h3>Tidal dynamics of multi-body systems</h3>
-      <p>Self-consistent evolution of orbits, spins and deformable shapes in systems where orbits are chaotic and tides become non-linear: planets, moons, and stars in close binaries and triples.</p>
+      <div class="tag">Tides · PlaneTS</div>
+      <h3>Planets with tides and seasons</h3>
+      <p>Self-consistent evolution of orbits, spins and deformable shapes in systems where orbits are chaotic and tides become non-linear: planets, moons, and stars in close binaries and triples, and hot Jupiters formed in dense star clusters.</p>
     </div>
     <div class="card" style="--c:var(--a3)">
       <div class="tag">Collisions</div>
-      <h3>Impacts, debris and formation</h3>
-      <p>Modelling collisions, tidal disruption and debris clouds in N-body simulations, with applications to planetesimal collapse, collisional cascades, and the formation of planets and moons.</p>
+      <h3>Impacts, debris and moon formation</h3>
+      <p>Modelling collisions, tidal disruption and debris in N-body simulations, from planetesimal collapse and collisional cascades to the origin of Mars's moons through the disruptive capture of an asteroid.</p>
     </div>
     <div class="card" style="--c:#b48cff">
-      <div class="tag">Stellar dynamics</div>
-      <h3>Binaries, triples and clusters</h3>
-      <p>Dynamics of massive stars in binaries and triples, destabilised triples, and the evolution of star clusters, including relativistic three-body encounters of black holes.</p>
+      <div class="tag">Stellar multiples</div>
+      <h3>Binaries and triples</h3>
+      <p>Destabilised triples and the stellar and binary exotica they produce, the evolution of massive triples, triple-induced black hole mergers, and tertiary tides in eccentric systems.</p>
+    </div>
+    <div class="card" style="--c:#ff9bd2">
+      <div class="tag">Black holes</div>
+      <h3>Dense environments and AGN discs</h3>
+      <p>Formation of black hole binaries in AGN discs, Jacobi captures, massive black hole seeds from runaway collisions in young clusters, and the chaotic S-stars orbiting the Galactic Centre.</p>
     </div>
     <div class="card" style="--c:#5fd3a6">
       <div class="tag">Small bodies</div>
@@ -264,13 +283,13 @@
     <div class="name">TIDYMESS<small>Tides · spins · shapes</small></div>
     <div>
       <p><em>TIdal DYnamics of Multi-body ExtraSolar Systems.</em> A direct N-body code that integrates orbits, spins and inertia tensors together, with bodies that deform under tidal and centrifugal forces following a creep model. It is aimed at the regime where orbits are chaotic and tides are non-linear. A major new version with collisions, debris and parallel force calculations is in development.</p>
-      <div class="links"><a href="https://doi.org/10.1093/mnras/stad1133">paper</a><a href="https://ui.adsabs.harvard.edu/abs/2023ascl.soft06004B/abstract">ASCL</a></div>
+      <div class="links"><a href="https://github.com/tidymess-code">GitHub</a><a href="https://doi.org/10.1093/mnras/stad1133">paper</a><a href="https://ui.adsabs.harvard.edu/abs/2023ascl.soft06004B/abstract">ASCL</a></div>
     </div>
   </div>
   <div class="code">
     <div class="name">Brutus<small>Arbitrary precision</small></div>
     <div>
-      <p>A Bulirsch–Stoer N-body integrator with arbitrary-precision arithmetic. By systematically increasing precision and accuracy it delivers converged solutions to chaotic N-body problems, which serve as a reference for testing conventional double-precision codes.</p>
+      <p>A Bulirsch–Stoer N-body integrator with arbitrary-precision arithmetic, started as my MSc project. By systematically increasing precision and accuracy it delivers converged solutions to chaotic N-body problems, which serve as a reference for testing conventional double-precision codes.</p>
       <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2015ComAC...2....2B/abstract">paper</a><a href="https://amuse.readthedocs.io/">via AMUSE</a></div>
     </div>
   </div>
@@ -281,38 +300,137 @@
       <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2014MNRAS.440..719G/abstract">paper</a></div>
     </div>
   </div>
+  <div class="code">
+    <div class="name">AMUSE<small>Multi-physics</small></div>
+    <div>
+      <p>The Astrophysical Multipurpose Software Environment couples gravitational dynamics, stellar evolution, hydrodynamics and radiative transfer codes. I am a contributing developer and user, and Brutus and TIDYMESS are available through it.</p>
+      <div class="links"><a href="https://amuse.readthedocs.io/">AMUSE</a></div>
+    </div>
+  </div>
 </section>
 
 <section id="publications">
   <div class="label">Publications</div>
-  <h2>Selected papers</h2>
+  <h2>Papers</h2>
+  <p class="lead" style="margin-bottom:10px">40 refereed papers, more than 1,400 citations, h-index 21 (NASA ADS).</p>
+  <h3 class="sub">Recent</h3>
   <ol class="pubs">
+    <li><span class="yr">2026</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Triple-induced%20mergers%20of%20black%20hole%20binaries%22">Triple-induced mergers of black hole binaries: the role of stellar evolution, dynamical stability and spin evolution</a>
+      <span class="au">Bruenech, C. W., Toonen, S., <b>Boekholt, T.</b>, Dorozsmai, A.</span> <span class="j">A&amp;A 713, A184</span></div></li>
+    <li><span class="yr">2026</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22A%20Solution%20to%20the%20Paradox%20of%20Youth%22">A solution to the paradox of youth</a>
+      <span class="au">Silva, R. P., Correia, A. C. M., <b>Boekholt, T. C. N.</b>, Garcia, P. J. V.</span> <span class="j">A&amp;A 712, L15</span></div></li>
+    <li><span class="yr">2026</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Dynamical%20constraints%20on%20the%20S2%22">Dynamical constraints on the S2 (S0-2) star's possible companions</a>
+      <span class="au">Silva, R. P., Correia, A. C. M., <b>Boekholt, T. C. N.</b>, Garcia, P. J. V.</span> <span class="j">A&amp;A 706, A63</span></div></li>
+    <li><span class="yr">2025</span><div>
+      <a class="t" href="https://doi.org/10.1093/mnras/staf1460">Tertiary tides with eccentric orbits</a>
+      <span class="au">Gao, Y., <b>Boekholt, T.</b>, Panda, D., Akiba, T., Toonen, S.</span> <span class="j">MNRAS 543, 445</span></div></li>
     <li><span class="yr">2025</span><div>
       <a class="t" href="https://arxiv.org/abs/2311.07651">Gargantuan chaotic gravitational three-body systems II. Dependence on angular momentum and astrophysical scale</a>
       <span class="au"><b>Boekholt, T. C. N.</b>, Portegies Zwart, S. F.</span> <span class="j">MNRAS 536, 2993</span></div></li>
     <li><span class="yr">2025</span><div>
-      <a class="t" href="https://doi.org/10.1093/mnras/staf1460">Tertiary tides with eccentric orbits</a>
-      <span class="au">Gao, Y., <b>Boekholt, T.</b>, Panda, D., Akiba, T., Toonen, S.</span> <span class="j">MNRAS 543, 445</span></div></li>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Massive%20stellar%20triples%20on%20the%20edge%22">Massive stellar triples on the edge: evolution and final outcomes of destabilised massive triples</a>
+      <span class="au">Bruenech, C. W., <b>Boekholt, T.</b>, Kummer, F., Toonen, S.</span> <span class="j">A&amp;A 693, A14</span></div></li>
+    <li><span class="yr">subm.</span><div>
+      <span class="t">Formation of hot Jupiters in dense stellar clusters: host exchange and tidal migration in direct N-body simulations</span>
+      <span class="au">Abid, S. Z., <b>Boekholt, T. C. N.</b>, Correia, A. C. M.</span> <span class="j">submitted to A&amp;A</span></div></li>
+  </ol>
+  <h3 class="sub">Key first-author papers</h3>
+  <ol class="pubs">
     <li><span class="yr">2023</span><div>
       <a class="t" href="https://doi.org/10.1093/mnras/stad1133">A direct N-body integrator for modelling the chaotic, tidal dynamics of multibody extrasolar systems: TIDYMESS</a>
       <span class="au"><b>Boekholt, T. C. N.</b>, Correia, A. C. M.</span> <span class="j">MNRAS 522, 2885</span></div></li>
+    <li><span class="yr">2023</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Punctuated%20chaos%20and%20indeterminism%22">Punctuated chaos and indeterminism in self-gravitating many-body systems</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Portegies Zwart, S. F., Heggie, D. C.</span> <span class="j">Int. J. Mod. Phys. D</span> <span class="j" style="color:var(--accent)">Gravity Research Foundation Honorable Mention</span></div></li>
+    <li><span class="yr">2023</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Reversible%20time-step%20adaptation%22">Reversible time-step adaptation for the integration of few-body systems</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Vaillant, T., Correia, A. C. M.</span> <span class="j">MNRAS 519, 3281</span></div></li>
+    <li><span class="yr">2023</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22On%20the%20Jacobi%20capture%20origin%20of%20binaries%22">On the Jacobi capture origin of binaries, with applications to the Earth–Moon system and black holes in galactic nuclei</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Rowan, C., Kocsis, B.</span> <span class="j">MNRAS 518, 5653</span></div></li>
     <li><span class="yr">2021</span><div>
       <a class="t" href="https://ui.adsabs.harvard.edu/abs/2021PhRvD.104h3020B/abstract">The relativistic Pythagorean three-body problem</a>
       <span class="au"><b>Boekholt, T. C. N.</b>, Moerman, A., Portegies Zwart, S. F.</span> <span class="j">Phys. Rev. D 104, 083020</span></div></li>
     <li><span class="yr">2020</span><div>
       <a class="t" href="https://doi.org/10.1093/mnras/staa452">Gargantuan chaotic gravitational three-body systems and their irreversibility to the Planck length</a>
       <span class="au"><b>Boekholt, T. C. N.</b>, Portegies Zwart, S. F., Valtonen, M.</span> <span class="j">MNRAS 493, 3932</span></div></li>
+    <li><span class="yr">2018</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Formation%20of%20massive%20seed%20black%20holes%20via%20collisions%20and%20accretion%22">Formation of massive seed black holes via collisions and accretion</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Schleicher, D. R. G., Fellhauer, M., et al.</span> <span class="j">MNRAS 476, 366</span> <span class="j" style="color:var(--accent)">109 citations</span></div></li>
     <li><span class="yr">2016</span><div>
       <a class="t" href="https://doi.org/10.1093/mnras/stw1504">The origin of chaos in the orbit of comet 1P/Halley</a>
       <span class="au"><b>Boekholt, T. C. N.</b>, Pelupessy, F. I., Heggie, D. C., Portegies Zwart, S. F.</span> <span class="j">MNRAS 461, 3576</span></div></li>
     <li><span class="yr">2015</span><div>
       <a class="t" href="https://ui.adsabs.harvard.edu/abs/2015ComAC...2....2B/abstract">On the reliability of N-body simulations</a>
-      <span class="au"><b>Boekholt, T.</b>, Portegies Zwart, S.</span> <span class="j">Comput. Astrophys. Cosmol. 2, 2</span></div></li>
-    <li><span class="yr">2014</span><div>
-      <a class="t" href="https://ui.adsabs.harvard.edu/abs/2014MNRAS.440..719G/abstract">A Keplerian-based Hamiltonian splitting for gravitational N-body simulations</a>
-      <span class="au">Gonçalves Ferrari, G., <b>Boekholt, T.</b>, Portegies Zwart, S.</span> <span class="j">MNRAS 440, 719</span></div></li>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Portegies Zwart, S. F.</span> <span class="j">Comput. Astrophys. Cosmol. 2, 2</span> <span class="j" style="color:var(--accent)">64 citations</span></div></li>
   </ol>
+  <h3 class="sub">Most-cited collaborations</h3>
+  <ol class="pubs">
+    <li><span class="yr">2017</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22The%20binarity%20of%20the%20local%20white%20dwarf%20population%22">The binarity of the local white dwarf population</a>
+      <span class="au">Toonen, S., Hollands, M., Gänsicke, B. T., <b>Boekholt, T.</b></span> <span class="j">A&amp;A 602, A16</span> <span class="j" style="color:var(--accent)">201 citations</span></div></li>
+    <li><span class="yr">2023</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Black%20hole%20binary%20formation%20in%20AGN%20discs%3A%20from%20isolation%20to%20merger%22">Black hole binary formation in AGN discs: from isolation to merger</a>
+      <span class="au">Rowan, C., <b>Boekholt, T.</b>, Kocsis, B., Haiman, Z.</span> <span class="j">MNRAS 524, 2770</span> <span class="j" style="color:var(--accent)">107 citations</span></div></li>
+    <li><span class="yr">2018</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Collisions%20in%20primordial%20star%20clusters%22">Collisions in primordial star clusters: formation pathway for intermediate mass black holes</a>
+      <span class="au">Reinoso, B., Schleicher, D. R. G., Fellhauer, M., Klessen, R. S., <b>Boekholt, T. C. N.</b></span> <span class="j">A&amp;A 614, A14</span> <span class="j" style="color:var(--accent)">104 citations</span></div></li>
+    <li><span class="yr">2022</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Stellar%20triples%20on%20the%20edge%22">Stellar triples on the edge: comprehensive overview of the evolution of destabilised triples leading to stellar and binary exotica</a>
+      <span class="au">Toonen, S., <b>Boekholt, T. C. N.</b>, Portegies Zwart, S. F.</span> <span class="j">A&amp;A 661, A61</span> <span class="j" style="color:var(--accent)">87 citations</span></div></li>
+    <li><span class="yr">2020</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Newton%20versus%20the%20machine%22">Newton versus the machine: solving the chaotic three-body problem using deep neural networks</a>
+      <span class="au">Breen, P. G., Foley, C. N., <b>Boekholt, T.</b>, Portegies Zwart, S.</span> <span class="j">MNRAS 494, 2465</span> <span class="j" style="color:var(--accent)">75 citations</span></div></li>
+    <li><span class="yr">2024</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Gas%20assisted%20binary%20black%20hole%20formation%20in%20AGN%20discs%22">Gas assisted binary black hole formation in AGN discs</a>
+      <span class="au">Whitehead, H., Rowan, C., <b>Boekholt, T.</b>, Kocsis, B.</span> <span class="j">MNRAS 531, 4656</span> <span class="j" style="color:var(--accent)">63 citations</span></div></li>
+  </ol>
+
   <div class="more"><a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Boekholt%2C%20T%22&amp;sort=date%20desc">Full list on NASA ADS →</a></div>
+</section>
+
+<section id="teaching">
+  <div class="label">Teaching &amp; mentoring</div>
+  <h2>Teaching and supervision</h2>
+  <div class="stats">
+    <div><b>19</b><span>students supervised</span></div>
+    <div><b>4</b><span>PhD (co-supervised)</span></div>
+    <div><b>11</b><span>MSc (4 main, 7 co-supervised)</span></div>
+    <div><b>4</b><span>BSc and summer students</span></div>
+  </div>
+  <div class="media" style="margin-top:44px">
+    <div>
+      <h3>Teaching</h3>
+      <ul>
+        <li>Guest lecturer, <em>Structure and Evolution of Stars</em> (MSc): lecture on binary star dynamics<span>University of Amsterdam · 2026</span></li>
+        <li>College tutor, <em>Mathematical Methods</em> (2nd year): problem sets and tutorials<span>St Hugh's College, Oxford · 2022</span></li>
+        <li>Invited head teacher, three-week course <em>Astrophysical simulations with AMUSE</em>: lectures and hands-on labs<span>University of Concepción, Chile · 2018</span></li>
+        <li>Teaching assistant, <em>Practical Astronomy</em>: lab sessions and observing the Pleiades<span>Leiden University · 2011</span></li>
+        <li>Mathematics and physics tutor for high-school students<span>2005–2023</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Supervision</h3>
+      <ul>
+        <li>PhD students (co-supervisor): Amsterdam, Oxford (2) and Concepción<span>2020–now</span></li>
+        <li>MSc students (supervisor): Amsterdam (2, one ongoing) and Oxford (2)<span>2022–now</span></li>
+        <li>MSc students (co-supervisor): Concepción (4) and Leiden (3)<span>2014–2024</span></li>
+        <li>BSc student (supervisor): Amsterdam</li>
+        <li>Summer students: ASPIRE summer school, Amsterdam (2, from Bangladesh and Indonesia), and Leiden LEAPS (1, from Colombia)<span>2015, 2026</span></li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:44px">Community</h3>
+  <ul class="plain">
+    <li>Initiator of the Lorentz Center workshop <em>TERRA: Tidal Evolution Research Review in Astrophysics</em> (Leiden, 2022), and of a planned N-body workshop in Amsterdam (2027)</li>
+    <li>ASPIRE programme, University of Amsterdam: selection committee (2025–), daily supervisor (2026), co-organiser (2027). ASPIRE is a summer school for international MSc students from underprivileged backgrounds</li>
+    <li>SOC member and session chair, National Astronomy Meeting 2023 (gravitational-wave astronomy)</li>
+    <li>Chair of the weekly Binaries and Triples group meeting in Amsterdam</li>
+    <li>Referee for MNRAS, A&amp;A, New Astronomy, Celestial Mechanics and Dynamical Astronomy, and RMxAA</li>
+  </ul>
 </section>
 
 <section id="media">
@@ -332,6 +450,8 @@
     <div>
       <h3>In the press</h3>
       <ul>
+        <li>Chaos in the Universe (interview, in Dutch)<span>BNR Radio · 2023</span></li>
+        <li>De kosmos in je computer (interview with Govert Schilling)<span>KIJK · 2022</span></li>
         <li><a href="https://www.forbes.com/sites/startswithabang/2020/04/04/ask-ethan-why-cant-time-be-reversed-for-three-body-systems/">Ask Ethan: Why can't time be reversed for three-body systems?</a><span>Forbes</span></li>
         <li><a href="https://www.forbes.com/sites/fernandezelizabeth/2020/04/02/what-does-it-take-for-time-to-move-in-two-directions/">What does it take for time to move in two directions?</a><span>Forbes</span></li>
         <li><a href="https://www.newscientist.com/article/2239097-even-a-computer-the-size-of-the-universe-cant-predict-everything/">Even a computer the size of the universe can't predict everything</a><span>New Scientist</span></li>
@@ -350,14 +470,25 @@
   <h2>Get in touch</h2>
   <p class="lead">I'm always happy to talk about chaos, tides, collisions or N-body methods, and about collaborations.</p>
   <div class="contact">
-    <!-- Add your email: <a class="btn" href="mailto:you@example.org">Email</a> -->
+    <a class="btn" href="mailto:t.c.n.boekholt@uva.nl">t.c.n.boekholt@uva.nl</a>
+    <a class="btn" href="https://www.linkedin.com/in/tjarda-boekholt">LinkedIn</a>
+    <a class="btn" href="https://github.com/tjardaboekholt">GitHub</a>
+    <a class="btn" href="https://github.com/tidymess-code">TIDYMESS on GitHub</a>
+  </div>
+  <h3 class="sub" style="font-size:18px;margin-top:34px">Research profiles</h3>
+  <div class="contact">
     <a class="btn" href="https://orcid.org/0000-0002-6911-6584">ORCID</a>
-    <a class="btn" href="https://scholar.google.com/citations?user=QOehl_0AAAAJ">Google Scholar</a>
+    <a class="btn" href="https://scholar.google.com/citations?user=QOehl_0AAAAJ&amp;hl=en">Google Scholar</a>
     <a class="btn" href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Boekholt%2C%20T.%22&amp;sort=date%20desc">NASA ADS</a>
     <a class="btn" href="https://arxiv.org/search/?query=boekholt&amp;searchtype=author">arXiv</a>
-    <a class="btn" href="https://www.researchgate.net/profile/Tjarda_Boekholt">ResearchGate</a>
+    <a class="btn" href="https://www.researchgate.net/profile/Tjarda-Boekholt">ResearchGate</a>
     <a class="btn" href="https://www.youtube.com/channel/UCvBmGH3MYH_NR-s31ciMOXw">YouTube</a>
-    <!-- Add your GitHub: <a class="btn" href="https://github.com/USERNAME">GitHub</a> -->
+  </div>
+  <h3 class="sub" style="font-size:18px;margin-top:34px">Affiliate pages</h3>
+  <div class="contact">
+    <a class="btn" href="https://www.physics.ox.ac.uk/our-people/boekholt">University of Oxford</a>
+    <a class="btn" href="https://www.seti.org/people/tjarda-boekholt/">SETI Institute</a>
+    <a class="btn" href="https://home.strw.leidenuniv.nl/~boekholt/">Leiden homepage</a>
   </div>
 </section>
 
