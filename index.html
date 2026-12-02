@@ -1,1 +1,472 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tjarda Boekholt · Computational Astrophysics</title>
+<meta name="description" content="Tjarda Boekholt: computational astrophysicist working on chaos, tides and collisions in gravitational N-body systems.">
+<style>
+  :root{
+    --bg:#07090f; --bg2:#0d1220; --ink:#e8ecf4; --mute:#9aa4b8; --faint:#5d6880;
+    --line:#1c2438; --accent:#f2b84b; --a2:#6fa8ff; --a3:#ff6f61;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:17px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+      padding:14px clamp(20px,5vw,60px);background:linear-gradient(var(--bg),rgba(7,9,15,0));}
+  nav .brand{font-family:var(--serif);font-size:18px;color:var(--ink);letter-spacing:.02em}
+  nav ul{list-style:none;display:flex;gap:clamp(12px,2.5vw,28px);margin:0;padding:0}
+  nav ul a{color:var(--mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  nav ul a:hover{color:var(--ink);text-decoration:none}
+
+  /* hero */
+  header{position:relative;height:100vh;min-height:560px;overflow:hidden}
+  #sky{position:absolute;inset:0;width:100%;height:100%}
+  .hero-text{position:absolute;left:clamp(20px,7vw,110px);bottom:clamp(60px,14vh,140px);max-width:640px}
+  .hero-text .kicker{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase}
+  .hero-text h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,84px);line-height:1.02;margin:.25em 0 .3em}
+  .hero-text p{color:var(--mute);font-size:clamp(17px,1.6vw,20px);margin:0;max-width:34em}
+  .caption{position:absolute;right:clamp(20px,5vw,60px);bottom:24px;font-family:var(--mono);font-size:11px;color:var(--faint);text-align:right}
+  .caption b{color:var(--mute);font-weight:400}
+
+  /* sections */
+  main{max-width:1060px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+  section{padding:96px 0 40px;border-top:1px solid var(--line)}
+  section:first-child{border-top:none}
+  .label{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,42px);margin:0 0 28px;line-height:1.15}
+  h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 8px}
+  p{margin:0 0 1em}
+  .lead{font-size:clamp(18px,1.8vw,21px);color:#cfd6e4;max-width:46em}
+
+  .two{display:grid;grid-template-columns:1.6fr 1fr;gap:48px}
+  .facts{border-left:1px solid var(--line);padding-left:28px;font-size:15px;color:var(--mute)}
+  .facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:16px}
+  .facts dt:first-of-type{margin-top:0}
+  .facts dd{margin:4px 0 0;color:var(--ink)}
+
+  /* research grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:26px 24px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--accent))}
+  .card p{color:var(--mute);font-size:15.5px;margin:0}
+  .card .tag{font-family:var(--mono);font-size:11px;color:var(--c,var(--accent));letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+
+  /* software */
+  .code{display:grid;grid-template-columns:160px 1fr;gap:12px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .code:last-child{border-bottom:none}
+  .code .name{font-family:var(--mono);font-size:20px;color:var(--ink)}
+  .code .name small{display:block;font-size:11px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+  .code p{color:var(--mute);margin:0 0 .5em}
+  .code .links{font-size:14px;font-family:var(--mono)}
+  .code .links a{margin-right:18px}
+
+  /* publications */
+  ol.pubs{list-style:none;padding:0;margin:0;counter-reset:p}
+  ol.pubs li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+  ol.pubs .yr{font-family:var(--mono);color:var(--faint);font-size:14px;padding-top:3px}
+  ol.pubs .t{font-family:var(--serif);font-size:19px;color:var(--ink);display:block;line-height:1.35}
+  ol.pubs a.t:hover{color:var(--accent);text-decoration:none}
+  ol.pubs .au{color:var(--mute);font-size:14.5px}
+  ol.pubs .au b{color:var(--ink);font-weight:500}
+  ol.pubs .j{font-family:var(--mono);color:var(--faint);font-size:12.5px}
+  .more{margin-top:26px;font-family:var(--mono);font-size:14px}
+
+  /* contact */
+  .contact{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+  .btn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--bg2)}
+  .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+
+  /* portrait */
+  .portrait{width:150px;height:150px;border-radius:50%;object-fit:cover;border:1px solid var(--line);margin-bottom:22px;display:block;background:var(--bg2)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .tags span{font-family:var(--mono);font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .fig{margin:0;cursor:zoom-in;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .2s,transform .2s}
+  .fig:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .fig .im{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:8px}
+  .fig img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .fig figcaption{padding:12px 14px 14px;font-size:14px;color:var(--ink);font-family:var(--serif);line-height:1.35}
+  .fig figcaption small{display:block;font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:6px}
+  #lb{position:fixed;inset:0;z-index:50;background:rgba(4,6,10,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+  #lb.on{display:flex}
+  #lb .box{max-width:1100px;width:100%;display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
+  #lb .pic{background:#fff;border-radius:4px;padding:10px;max-height:86vh;display:flex;justify-content:center}
+  #lb .pic img{max-width:100%;max-height:82vh;object-fit:contain}
+  #lb h3{margin-bottom:12px}
+  #lb p{color:#cfd6e4;font-size:15.5px}
+  #lb .cr{font-family:var(--mono);font-size:12px;color:var(--accent)}
+  #lb .x{position:absolute;top:18px;right:26px;font-size:30px;color:var(--mute);cursor:pointer;background:none;border:none}
+  #lb .nav{position:absolute;top:50%;font-size:40px;color:var(--mute);background:none;border:none;cursor:pointer;padding:10px}
+  #lb .prev{left:8px} #lb .next{right:8px}
+
+  /* media */
+  .media{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .media ul{list-style:none;padding:0;margin:0}
+  .media li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .media li span{display:block;font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+  footer{max-width:1060px;margin:60px auto 0;padding:30px clamp(20px,5vw,40px) 50px;color:var(--faint);font-size:13px;font-family:var(--mono);border-top:1px solid var(--line)}
+
+  @media (max-width:760px){
+    nav ul{display:none}
+    .two{grid-template-columns:1fr}
+    .facts{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:24px}
+    .code{grid-template-columns:1fr}
+    ol.pubs li{grid-template-columns:1fr;gap:4px}
+    .media{grid-template-columns:1fr;gap:28px}
+    #lb .box{grid-template-columns:1fr;gap:16px}
+    #lb .pic img{max-height:50vh}
+    .caption{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">T. C. N. Boekholt</span>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#software">Software</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <div class="kicker">Computational astrophysics</div>
+    <h1>Tjarda Boekholt</h1>
+    <p>I build precise numerical tools to follow chaos, tides and collisions in gravitational systems: from comets and moons to triple stars and star clusters.</p>
+  </div>
+  <div class="caption">Live simulation: <b>Burrau's Pythagorean three-body problem</b><br>masses 3 : 4 : 5, released from rest</div>
+</header>
+
+<main>
+
+<section id="about">
+  <div class="label">About</div>
+  <h2>Gravity, chaos and the limits of prediction</h2>
+  <div class="two">
+    <div>
+      <p class="lead">Many systems in the Universe are gravitationally chaotic: tiny differences grow exponentially until the future becomes effectively unpredictable. My research asks how far we can trust our simulations of such systems, and what really happens when bodies get close enough to tidally deform, collide or break apart.</p>
+      <p>My main research areas are computational N-body methods and the dynamical evolution of planetary and dense stellar systems. I develop N-body codes that range from arbitrary-precision integrators, which give converged solutions to chaotic problems, to fast integrators that evolve orbits, spins and body shapes together.</p>
+      <p>I studied astronomy at Leiden Observatory (BSc 2009, MSc 2011) and stayed there for my PhD, <em>Chaotic Dynamics in N-body Systems</em> (2015), with Prof. Simon Portegies Zwart as promotor and Prof. Douglas Heggie as co-promotor. I then joined the Theory and Star Formation Group at the University of Concepción in Chile, followed by an FCT fellowship in Portugal with Prof. Alexandre Correia at the Universities of Aveiro and Coimbra. At the Rudolf Peierls Centre for Theoretical Physics in Oxford I worked on the ERC project GalNuc with Prof. Bence Kocsis, and I have also been at NASA Ames Research Center.</p>
+      <p>In Amsterdam I chair the weekly <em>Binaries and Triples</em> group meeting.</p>
+    </div>
+    <div class="facts">
+      <img class="portrait" src="tjarda.jpg" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_crop_732/public/user_photos/tjarda_boekholt_0.jpg?itok=u4JXU9gP'" alt="Portrait of Tjarda Boekholt">
+      <dl>
+      <dt>Education</dt>
+      <dd>BSc &amp; MSc Astronomy, Leiden (2009, 2011)<br>PhD, Leiden (2015)</dd>
+      <dt>Positions</dt>
+      <dd>Univ. of Concepción · Univ. of Aveiro &amp; Coimbra · Univ. of Oxford · NASA Ames</dd>
+      <dt>Awards &amp; fellowships</dt>
+      <dd>FONDECYT · FCT · Humboldt · CIDMA Young Doctor Award</dd>
+      <dt>Interests</dt>
+      <dd class="tags"><span>computational astrophysics</span><span>stellar dynamics</span><span>planetary dynamics</span><span>chaos</span><span>gravitational-wave sources</span><span>binaries &amp; triples</span><span>Solar System</span><span>star cluster formation</span></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="label">Research</div>
+  <h2>Themes</h2>
+  <div class="grid">
+    <div class="card" style="--c:var(--accent)">
+      <div class="tag">Chaos &amp; precision</div>
+      <h3>How reliable are N-body simulations?</h3>
+      <p>Using arbitrary-precision integration to obtain converged solutions to chaotic few-body problems, and to measure how often nature itself is irreversible, in some cases down to the Planck length.</p>
+    </div>
+    <div class="card" style="--c:var(--a2)">
+      <div class="tag">Tides</div>
+      <h3>Tidal dynamics of multi-body systems</h3>
+      <p>Self-consistent evolution of orbits, spins and deformable shapes in systems where orbits are chaotic and tides become non-linear: planets, moons, and stars in close binaries and triples.</p>
+    </div>
+    <div class="card" style="--c:var(--a3)">
+      <div class="tag">Collisions</div>
+      <h3>Impacts, debris and formation</h3>
+      <p>Modelling collisions, tidal disruption and debris clouds in N-body simulations, with applications to planetesimal collapse, collisional cascades, and the formation of planets and moons.</p>
+    </div>
+    <div class="card" style="--c:#b48cff">
+      <div class="tag">Stellar dynamics</div>
+      <h3>Binaries, triples and clusters</h3>
+      <p>Dynamics of massive stars in binaries and triples, destabilised triples, and the evolution of star clusters, including relativistic three-body encounters of black holes.</p>
+    </div>
+    <div class="card" style="--c:#5fd3a6">
+      <div class="tag">Small bodies</div>
+      <h3>Chaotic comets</h3>
+      <p>Tracing the origin of chaos in cometary orbits, from 1P/Halley to the Centaur 29P/Schwassmann–Wachmann, with high-precision Solar System integrations.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="label">Gallery</div>
+  <h2>Figures from my work</h2>
+  <p class="lead" style="margin-bottom:30px">Click a figure for the full explanation.</p>
+  <div class="gallery">
+    <figure class="fig" data-t="Gravitational-wave capture in a chaotic triple" data-d="In the left panel you can see the chaotic trajectories of three gravitationally interacting bodies. The right panel zooms in on the small black square: two bodies are captured through gravitational-wave emission and spiral in to a merger. The integration was performed with the Brutus N-body code including post-Newtonian effects." data-c="Boekholt, Moerman &amp; Portegies Zwart 2021">
+      <div class="im"><img loading="lazy" src="3_45.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/3_45.png'" alt="Gravitational-wave capture in a chaotic triple"></div>
+      <figcaption>Gravitational-wave capture in a chaotic triple<small>Boekholt, Moerman &amp; Portegies Zwart 2021</small></figcaption>
+    </figure>
+    <figure class="fig" data-t="From ejections to mergers" data-d="Lifetime of the Pythagorean triple as a function of the strength of relativistic effects. Blue: triples that dissolved into a permanent binary plus single. Red: triples that ended in a gravitational-wave merger or collision. There is a transition from ejection- to merger-dominated dynamics, which for three supermassive black holes occurs around ten million solar masses, potentially leaving an imprint on the supermassive black hole mass function." data-c="Boekholt, Moerman &amp; Portegies Zwart 2021">
+      <div class="im"><img loading="lazy" src="tl_msun_vertical_slim.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/tl_msun_vertical_slim.png'" alt="From ejections to mergers"></div>
+      <figcaption>From ejections to mergers<small>Boekholt, Moerman &amp; Portegies Zwart 2021</small></figcaption>
+    </figure>
+    <figure class="fig" data-t="Fundamentally unpredictable triples" data-d="Each dot is a slightly perturbed initial condition for a triple system, colour-coded by the lifetime of the triple interaction, revealing regions of chaos and stability. Left: a conventional N-body code with numerical errors. Right: numerically converged solutions from Brutus. Some triples are so chaotic that a perturbation the size of a quantum fluctuation grows to macroscopic size within their lifetime: they are fundamentally unpredictable." data-c="Boekholt, Portegies Zwart &amp; Valtonen 2020">
+      <div class="im"><img loading="lazy" src="agekyan_0.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/agekyan_0.png'" alt="Fundamentally unpredictable triples"></div>
+      <figcaption>Fundamentally unpredictable triples<small>Boekholt, Portegies Zwart &amp; Valtonen 2020</small></figcaption>
+    </figure>
+    <figure class="fig" data-t="A time-reversible solution to a chaotic problem" data-d="The Pythagorean problem is integrated forward to t = 100, then all velocities are reversed and it is integrated to t = 200. Without numerical errors the initial condition is recovered exactly, which is hard because of chaos. With Brutus we systematically reduce the discretisation error (epsilon) and round-off error (word length Lw). The curves show the phase-space distance between solutions with different numerical parameters. With enough accuracy and precision we obtain a converged, time-reversible solution (the symmetric black curve)." data-c="Portegies Zwart &amp; Boekholt 2018">
+      <div class="im"><img loading="lazy" src="pyth.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/pyth.png'" alt="A time-reversible solution to a chaotic problem"></div>
+      <figcaption>A time-reversible solution to a chaotic problem<small>Portegies Zwart &amp; Boekholt 2018</small></figcaption>
+    </figure>
+    <figure class="fig" data-t="Seeding supermassive black holes" data-d="A gas-embedded star cluster with different recipes for gas accretion and mass-radius tracks (panels). Stars start as singles (orange), grow by accreting gas and swell, allowing collisions (blue and red). Most collide with the most massive object (blue), producing a seed for a future supermassive black hole of order 100,000 solar masses. A smaller fraction escapes by dynamical ejection (green)." data-c="Boekholt, Schleicher et al. 2018">
+      <div class="im"><img loading="lazy" src="bh_seeds_0.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/bh_seeds_0.png'" alt="Seeding supermassive black holes"></div>
+      <figcaption>Seeding supermassive black holes<small>Boekholt, Schleicher et al. 2018</small></figcaption>
+    </figure>
+    <figure class="fig" data-t="The Slingshot mechanism" data-d="The Slingshot mechanism (Stutz &amp; Gould 2016) treats a moving gas filament as a source of dynamical heating for stars. In these proof-of-concept simulations with AMUSE, the filament's ridgeline oscillates from side to side. Depending on the oscillation amplitude and frequency, the stars end up in a broadened, symmetric distribution." data-c="Boekholt, Stutz et al. 2017">
+      <div class="im"><img loading="lazy" src="slingshot.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/slingshot.png'" alt="The Slingshot mechanism"></div>
+      <figcaption>The Slingshot mechanism<small>Boekholt, Stutz et al. 2017</small></figcaption>
+    </figure>
+    <figure class="fig" data-t="Venus, Jupiter and the chaos of comet Halley" data-d="Halley's comet has a chaotic orbit. We measure how a small perturbation in its orbit grows through gravitational interactions with the planets. At first the exponential growth is driven by Venus, later Jupiter takes over. Venus is much smaller than Jupiter, but its influence is large because Halley crosses the ecliptic close to Venus." data-c="Boekholt et al. 2016">
+      <div class="im"><img loading="lazy" src="halley.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/halley.png'" alt="Venus, Jupiter and the chaos of comet Halley"></div>
+      <figcaption>Venus, Jupiter and the chaos of comet Halley<small>Boekholt et al. 2016</small></figcaption>
+    </figure>
+    <figure class="fig" data-t="Statistically equivalent, individually wrong" data-d="An ensemble of 10,000 unstable random triples, each dissolving into a permanent binary plus single. We compare the duration of the interaction, the escaper's direction and speed, and the binary's semi-major axis and eccentricity from a conventional integrator (Hermite) with converged solutions (Brutus). Despite large scatter, the distributions are statistically equivalent (a property called nagh-Hoch; Portegies Zwart &amp; Boekholt 2018)." data-c="Boekholt &amp; Portegies Zwart 2015">
+      <div class="im"><img loading="lazy" src="naghhoch.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/naghhoch.png'" alt="Statistically equivalent, individually wrong"></div>
+      <figcaption>Statistically equivalent, individually wrong<small>Boekholt &amp; Portegies Zwart 2015</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="software">
+  <div class="label">Software</div>
+  <h2>Codes</h2>
+  <div class="code">
+    <div class="name">TIDYMESS<small>Tides · spins · shapes</small></div>
+    <div>
+      <p><em>TIdal DYnamics of Multi-body ExtraSolar Systems.</em> A direct N-body code that integrates orbits, spins and inertia tensors together, with bodies that deform under tidal and centrifugal forces following a creep model. It is aimed at the regime where orbits are chaotic and tides are non-linear. A major new version with collisions, debris and parallel force calculations is in development.</p>
+      <div class="links"><a href="https://doi.org/10.1093/mnras/stad1133">paper</a><a href="https://ui.adsabs.harvard.edu/abs/2023ascl.soft06004B/abstract">ASCL</a></div>
+    </div>
+  </div>
+  <div class="code">
+    <div class="name">Brutus<small>Arbitrary precision</small></div>
+    <div>
+      <p>A Bulirsch–Stoer N-body integrator with arbitrary-precision arithmetic. By systematically increasing precision and accuracy it delivers converged solutions to chaotic N-body problems, which serve as a reference for testing conventional double-precision codes.</p>
+      <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2015ComAC...2....2B/abstract">paper</a><a href="https://amuse.readthedocs.io/">via AMUSE</a></div>
+    </div>
+  </div>
+  <div class="code">
+    <div class="name">Sakura<small>Kepler splitting</small></div>
+    <div>
+      <p>An N-body integrator based on a Keplerian Hamiltonian splitting: the system is advanced through exact two-body (Kepler) solutions, which makes close encounters and hierarchical systems accurate.</p>
+      <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2014MNRAS.440..719G/abstract">paper</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="label">Publications</div>
+  <h2>Selected papers</h2>
+  <ol class="pubs">
+    <li><span class="yr">2025</span><div>
+      <a class="t" href="https://arxiv.org/abs/2311.07651">Gargantuan chaotic gravitational three-body systems II. Dependence on angular momentum and astrophysical scale</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Portegies Zwart, S. F.</span> <span class="j">MNRAS 536, 2993</span></div></li>
+    <li><span class="yr">2025</span><div>
+      <a class="t" href="https://doi.org/10.1093/mnras/staf1460">Tertiary tides with eccentric orbits</a>
+      <span class="au">Gao, Y., <b>Boekholt, T.</b>, Panda, D., Akiba, T., Toonen, S.</span> <span class="j">MNRAS 543, 445</span></div></li>
+    <li><span class="yr">2023</span><div>
+      <a class="t" href="https://doi.org/10.1093/mnras/stad1133">A direct N-body integrator for modelling the chaotic, tidal dynamics of multibody extrasolar systems: TIDYMESS</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Correia, A. C. M.</span> <span class="j">MNRAS 522, 2885</span></div></li>
+    <li><span class="yr">2021</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/abs/2021PhRvD.104h3020B/abstract">The relativistic Pythagorean three-body problem</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Moerman, A., Portegies Zwart, S. F.</span> <span class="j">Phys. Rev. D 104, 083020</span></div></li>
+    <li><span class="yr">2020</span><div>
+      <a class="t" href="https://doi.org/10.1093/mnras/staa452">Gargantuan chaotic gravitational three-body systems and their irreversibility to the Planck length</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Portegies Zwart, S. F., Valtonen, M.</span> <span class="j">MNRAS 493, 3932</span></div></li>
+    <li><span class="yr">2016</span><div>
+      <a class="t" href="https://doi.org/10.1093/mnras/stw1504">The origin of chaos in the orbit of comet 1P/Halley</a>
+      <span class="au"><b>Boekholt, T. C. N.</b>, Pelupessy, F. I., Heggie, D. C., Portegies Zwart, S. F.</span> <span class="j">MNRAS 461, 3576</span></div></li>
+    <li><span class="yr">2015</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/abs/2015ComAC...2....2B/abstract">On the reliability of N-body simulations</a>
+      <span class="au"><b>Boekholt, T.</b>, Portegies Zwart, S.</span> <span class="j">Comput. Astrophys. Cosmol. 2, 2</span></div></li>
+    <li><span class="yr">2014</span><div>
+      <a class="t" href="https://ui.adsabs.harvard.edu/abs/2014MNRAS.440..719G/abstract">A Keplerian-based Hamiltonian splitting for gravitational N-body simulations</a>
+      <span class="au">Gonçalves Ferrari, G., <b>Boekholt, T.</b>, Portegies Zwart, S.</span> <span class="j">MNRAS 440, 719</span></div></li>
+  </ol>
+  <div class="more"><a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Boekholt%2C%20T%22&amp;sort=date%20desc">Full list on NASA ADS →</a></div>
+</section>
+
+<section id="media">
+  <div class="label">Media &amp; outreach</div>
+  <h2>Videos and press</h2>
+  <div class="media">
+    <div>
+      <h3>Videos</h3>
+      <p style="color:var(--mute);font-size:15.5px">Visualisations of my work on my <a href="https://www.youtube.com/channel/UCvBmGH3MYH_NR-s31ciMOXw">YouTube channel</a>.</p>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=Npe6ehrvgsY">Arrow of time</a><span>YouTube</span></li>
+        <li><a href="https://www.youtube.com/watch?v=pYaXknkC_Eo">Chaos</a><span>YouTube</span></li>
+        <li><a href="https://www.youtube.com/watch?v=FQuRX5d6ZYY">Halley's Comet</a><span>YouTube</span></li>
+        <li><a href="https://www.youtube.com/watch?v=Rpl9s5WdvQ8">Seekers</a><span>YouTube</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>In the press</h3>
+      <ul>
+        <li><a href="https://www.forbes.com/sites/startswithabang/2020/04/04/ask-ethan-why-cant-time-be-reversed-for-three-body-systems/">Ask Ethan: Why can't time be reversed for three-body systems?</a><span>Forbes</span></li>
+        <li><a href="https://www.forbes.com/sites/fernandezelizabeth/2020/04/02/what-does-it-take-for-time-to-move-in-two-directions/">What does it take for time to move in two directions?</a><span>Forbes</span></li>
+        <li><a href="https://www.newscientist.com/article/2239097-even-a-computer-the-size-of-the-universe-cant-predict-everything/">Even a computer the size of the universe can't predict everything</a><span>New Scientist</span></li>
+        <li><a href="https://www.sciencenews.org/article/quantum-mechanics-some-black-hole-orbits-impossible-predict">Quantum mechanics means some black hole orbits are impossible to predict</a><span>Science News</span></li>
+        <li><a href="https://now.northropgrumman.com/from-a-black-holes-orbit-chaos-erupts/">From a black hole's orbit, chaos erupts</a><span>Now</span></li>
+        <li><a href="https://www.sciencenews.org/article/astronomers-cant-figure-out-why-some-black-holes-got-so-big-so-fast">Astronomers can't figure out why some black holes got so big so fast</a><span>Science News</span></li>
+        <li><a href="https://www.discovermagazine.com/the-sciences/venus-is-messing-with-halleys-comet">Venus is messing with Halley's comet</a><span>Discover</span></li>
+        <li><a href="https://astronomynow.com/2016/07/01/chaotic-orbit-of-comet-halley-explained/">Chaotic orbit of comet Halley explained</a><span>Astronomy Now</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="label">Contact</div>
+  <h2>Get in touch</h2>
+  <p class="lead">I'm always happy to talk about chaos, tides, collisions or N-body methods, and about collaborations.</p>
+  <div class="contact">
+    <!-- Add your email: <a class="btn" href="mailto:you@example.org">Email</a> -->
+    <a class="btn" href="https://orcid.org/0000-0002-6911-6584">ORCID</a>
+    <a class="btn" href="https://scholar.google.com/citations?user=QOehl_0AAAAJ">Google Scholar</a>
+    <a class="btn" href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Boekholt%2C%20T.%22&amp;sort=date%20desc">NASA ADS</a>
+    <a class="btn" href="https://arxiv.org/search/?query=boekholt&amp;searchtype=author">arXiv</a>
+    <a class="btn" href="https://www.researchgate.net/profile/Tjarda_Boekholt">ResearchGate</a>
+    <a class="btn" href="https://www.youtube.com/channel/UCvBmGH3MYH_NR-s31ciMOXw">YouTube</a>
+    <!-- Add your GitHub: <a class="btn" href="https://github.com/USERNAME">GitHub</a> -->
+  </div>
+</section>
+
+</main>
+
+
+<div id="lb" role="dialog" aria-modal="true">
+  <button class="x" aria-label="Close">×</button>
+  <button class="nav prev" aria-label="Previous">‹</button>
+  <div class="box"><div class="pic"><img alt=""></div><div><h3></h3><p></p><div class="cr"></div></div></div>
+  <button class="nav next" aria-label="Next">›</button>
+</div>
+<script>
+(function(){
+  const figs=[...document.querySelectorAll('.fig')], lb=document.getElementById('lb');
+  let k=0;
+  function show(i){k=(i+figs.length)%figs.length;const f=figs[k];
+    lb.querySelector('img').src=f.querySelector('img').src;
+    lb.querySelector('h3').textContent=f.dataset.t;
+    lb.querySelector('p').innerHTML=f.dataset.d;
+    lb.querySelector('.cr').innerHTML='Credit: '+f.dataset.c;
+    lb.classList.add('on');}
+  figs.forEach((f,i)=>f.addEventListener('click',()=>show(i)));
+  lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+  lb.querySelector('.prev').onclick=e=>{e.stopPropagation();show(k-1)};
+  lb.querySelector('.next').onclick=e=>{e.stopPropagation();show(k+1)};
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1);});
+})();
+</script>
+
+<footer>© Tjarda Boekholt · Hero: Pythagorean three-body problem integrated live in your browser</footer>
+
+<script>
+/* Burrau's Pythagorean three-body problem, integrated live.
+   G = 1, masses 3,4,5 at the vertices of a 3-4-5 triangle, at rest.
+   Adaptive-step 4th-order Yoshida leapfrog with tiny softening (visual only). */
+(function(){
+  const cv=document.getElementById('sky'), ctx=cv.getContext('2d');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cols=['#ff6f61','#6fa8ff','#f2b84b'];
+  let W,H,dpr,scale,cx,cy,stars=[];
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    scale=Math.min(W,H)/11; cx=W*(W>760?0.62:0.5); cy=H*0.42;
+    stars=[];for(let i=0;i<Math.floor(W*H/5000);i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*0.9+0.2,Math.random()]);
+    ctx.fillStyle='#07090f';ctx.fillRect(0,0,W,H);
+  }
+  const m=[3,4,5], eps2=1e-6;
+  let x,v,t,trails;
+  function init(){
+    x=[[1,3],[-2,-1],[1,-1]]; v=[[0,0],[0,0],[0,0]]; t=0; trails=[[],[],[]];
+  }
+  function acc(){
+    const a=[[0,0],[0,0],[0,0]];
+    for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+      const dx=x[j][0]-x[i][0],dy=x[j][1]-x[i][1],r2=dx*dx+dy*dy+eps2,ir3=1/(r2*Math.sqrt(r2));
+      a[i][0]+=m[j]*dx*ir3;a[i][1]+=m[j]*dy*ir3;a[j][0]-=m[i]*dx*ir3;a[j][1]-=m[i]*dy*ir3;
+    }return a;
+  }
+  function dtStep(){
+    let dt=1e9;
+    for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+      const dx=x[j][0]-x[i][0],dy=x[j][1]-x[i][1],r=Math.sqrt(dx*dx+dy*dy+eps2);
+      const dvx=v[j][0]-v[i][0],dvy=v[j][1]-v[i][1],vr=Math.sqrt(dvx*dvx+dvy*dvy)+1e-12;
+      dt=Math.min(dt,Math.sqrt(r*r*r/(m[i]+m[j])),r/vr);
+    }return 0.01*dt;
+  }
+  const w1=1/(2-Math.cbrt(2)),w0=1-2*w1,cs=[w1/2,(w0+w1)/2,(w0+w1)/2,w1/2],ds=[w1,w0,w1];
+  function step(h){
+    for(let k=0;k<4;k++){
+      for(let i=0;i<3;i++){x[i][0]+=cs[k]*h*v[i][0];x[i][1]+=cs[k]*h*v[i][1];}
+      if(k<3){const a=acc();for(let i=0;i<3;i++){v[i][0]+=ds[k]*h*a[i][0];v[i][1]+=ds[k]*h*a[i][1];}}
+    }t+=h;
+  }
+  function toS(p){return [cx+p[0]*scale, cy-p[1]*scale];}
+  function frame(){
+    const target=t+0.035;let n=0;
+    while(t<target&&n<4000){step(Math.min(dtStep(),target-t));n++;}
+    for(let i=0;i<3;i++){trails[i].push(toS(x[i]));if(trails[i].length>420)trails[i].shift();}
+    // background
+    ctx.fillStyle='#07090f';ctx.fillRect(0,0,W,H);
+    for(const s of stars){ctx.globalAlpha=s[2]*(0.6+0.4*Math.sin(t*0.8+s[3]*6.28));ctx.fillStyle='#cfd8ff';ctx.fillRect(s[0],s[1],1,1);}
+    ctx.globalAlpha=1;
+    // trails
+    for(let i=0;i<3;i++){
+      const tr=trails[i];ctx.strokeStyle=cols[i];ctx.lineWidth=1.4;
+      for(let k=1;k<tr.length;k++){ctx.globalAlpha=(k/tr.length)*0.85;ctx.beginPath();ctx.moveTo(tr[k-1][0],tr[k-1][1]);ctx.lineTo(tr[k][0],tr[k][1]);ctx.stroke();}
+    }
+    ctx.globalAlpha=1;
+    for(let i=0;i<3;i++){
+      const p=toS(x[i]),r=2.2+m[i]*0.8;
+      const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*5);g.addColorStop(0,cols[i]);g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],r*5,0,6.2832);ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p[0],p[1],r*0.6,0,6.2832);ctx.fill();
+    }
+    // restart after escape
+    let far=false;for(let i=0;i<3;i++)if(Math.hypot(x[i][0],x[i][1])>14)far=true;
+    if(far||t>90)init();
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize',resize);
+  resize();init();
+  if(reduce){for(let k=0;k<400;k++){const target=t+0.035;while(t<target)step(Math.min(dtStep(),target-t));for(let i=0;i<3;i++)trails[i].push(toS(x[i]));}frame();}
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
