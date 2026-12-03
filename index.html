@@ -139,6 +139,19 @@
   .ver li b{color:var(--ink);font-weight:500}
   .ver .links{margin-top:16px;font-family:var(--mono);font-size:14px}
   .ver .links a{margin-right:18px}
+
+  /* animations */
+  .anims{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:22px;margin-bottom:56px}
+  .yt{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .yt .frame{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer}
+  .yt .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,9,15,0) 50%,rgba(7,9,15,.55))}
+  .yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(7,9,15,.75);border:1px solid var(--accent);z-index:1;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+  .yt .play::before{content:"";border-left:18px solid var(--accent);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .yt .frame:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+  .yt iframe,.yt video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .yt figcaption{padding:14px 16px 16px;font-family:var(--serif);font-size:17px;line-height:1.35}
+  .yt figcaption p{font-family:var(--sans);font-size:14px;color:var(--mute);margin:6px 0 0}
+  .yt figcaption small{display:block;font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:8px}
   /* media */
   .media{display:grid;grid-template-columns:1fr 1fr;gap:48px}
   .media ul{list-style:none;padding:0;margin:0}
@@ -156,6 +169,7 @@
     ol.pubs li{grid-template-columns:1fr;gap:4px}
     .media{grid-template-columns:1fr;gap:28px}
     .stats{grid-template-columns:1fr 1fr}
+    .anims{grid-template-columns:1fr}
     .spot .hero2,.vers{grid-template-columns:1fr}
     .spot .logo,.digits{width:200px;height:200px}
     #lb .box{grid-template-columns:1fr;gap:16px}
@@ -374,8 +388,35 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
 
 <section id="gallery">
   <div class="label">Gallery</div>
-  <h2>Figures from my work</h2>
-  <p class="lead" style="margin-bottom:30px">Click a figure for the full explanation.</p>
+  <h2>Animations and figures</h2>
+    <h3 class="sub" style="margin-top:0">Animations</h3>
+  <p style="color:var(--mute);margin-bottom:22px">More on my <a href="https://www.youtube.com/channel/UCvBmGH3MYH_NR-s31ciMOXw">YouTube channel</a>.</p>
+  <div class="anims">
+    <figure class="yt">
+      <div class="frame" data-yt="Npe6ehrvgsY" style="background-image:url('https://i.ytimg.com/vi/Npe6ehrvgsY/hqdefault.jpg')" role="button" tabindex="0" aria-label="Play video: Time irreversibility under gravity and the arrow of time"><span class="play"></span></div>
+      <figcaption>Time irreversibility under gravity and the arrow of time<p>Integrating a chaotic three-body system forward and then backward in time: does it return to where it started?</p><small>My own visualisation</small></figcaption>
+    </figure>
+    <figure class="yt">
+      <div class="frame" data-yt="pYaXknkC_Eo" style="background-image:url('https://i.ytimg.com/vi/pYaXknkC_Eo/hqdefault.jpg')" role="button" tabindex="0" aria-label="Play video: Divergent N-body simulations of a small star cluster"><span class="play"></span></div>
+      <figcaption>Divergent N-body simulations of a small star cluster<p>Two simulations of the same star cluster that start almost identically, and how chaos drives them apart.</p><small>My own visualisation</small></figcaption>
+    </figure>
+    <figure class="yt">
+      <div class="frame" data-yt="FQuRX5d6ZYY" style="background-image:url('https://i.ytimg.com/vi/FQuRX5d6ZYY/hqdefault.jpg')" role="button" tabindex="0" aria-label="Play video: Chaotic dynamics of Halley's Comet"><span class="play"></span></div>
+      <figcaption>Chaotic dynamics of Halley's Comet<p>How a tiny change in Halley's orbit grows through encounters with the planets.</p><small>My own visualisation</small></figcaption>
+    </figure>
+    <figure class="yt">
+      <div class="frame" data-yt="Rpl9s5WdvQ8" style="background-image:url('https://i.ytimg.com/vi/Rpl9s5WdvQ8/hqdefault.jpg')" role="button" tabindex="0" aria-label="Play video: Time might not reverse like physicists thought, here's why"><span class="play"></span></div>
+      <figcaption>Time might not reverse like physicists thought, here's why<p>An explainer on our work on gargantuan three-body systems and the limits of predictability.</p><small>Seeker</small></figcaption>
+    </figure>
+    <!-- Your own animation loops (MP4, ideally under ~10 MB) can go here as well. Example:
+    <figure class="yt">
+      <div class="frame"><video src="collision.mp4" autoplay muted loop playsinline></video></div>
+      <figcaption>Title<p>One-line explanation.</p><small>Credit</small></figcaption>
+    </figure>
+    -->
+  </div>
+  <h3 class="sub">Figures</h3>
+  <p style="color:var(--mute);margin-bottom:22px">Click a figure for the full explanation.</p>
   <div class="gallery">
     <figure class="fig" data-t="Gravitational-wave capture in a chaotic triple" data-d="In the left panel you can see the chaotic trajectories of three gravitationally interacting bodies. The right panel zooms in on the small black square: two bodies are captured through gravitational-wave emission and spiral in to a merger. The integration was performed with the Brutus N-body code including post-Newtonian effects." data-c="Boekholt, Moerman &amp; Portegies Zwart 2021">
       <div class="im"><img loading="lazy" src="3_45.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/3_45.png'" alt="Gravitational-wave capture in a chaotic triple"></div>
@@ -622,6 +663,16 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
   document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
     if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1);});
 })();
+</script>
+
+<script>
+document.querySelectorAll('.yt .frame[data-yt]').forEach(f=>{
+  const go=()=>{if(f.querySelector('iframe'))return;const i=document.createElement('iframe');
+    i.src='https://www.youtube-nocookie.com/embed/'+f.dataset.yt+'?autoplay=1&rel=0';
+    i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.title=f.getAttribute('aria-label');
+    f.innerHTML='';f.style.backgroundImage='none';f.appendChild(i);};
+  f.addEventListener('click',go);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+});
 </script>
 
 <footer>© Tjarda Boekholt · Hero: Pythagorean three-body problem integrated live in your browser</footer>
