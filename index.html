@@ -154,6 +154,19 @@
   .yt figcaption{padding:14px 16px 16px;font-family:var(--serif);font-size:17px;line-height:1.35}
   .yt figcaption p{font-family:var(--sans);font-size:14px;color:var(--mute);margin:6px 0 0}
   .yt figcaption small{display:block;font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:8px}
+
+  /* rendez-vous */
+  .rv{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+  .series{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .series li{position:relative;padding:0 0 22px 26px}
+  .series li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .series li.now::before{background:var(--accent);box-shadow:0 0 0 4px rgba(242,184,75,.18)}
+  .series .num{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.1em}
+  .series li.now .num{color:var(--accent)}
+  .series .where{font-family:var(--serif);font-size:20px;display:block}
+  .series .what{font-size:14.5px;color:var(--mute)}
+  .rvcard{background:linear-gradient(160deg,#1a1608,var(--bg2) 60%);border:1px solid #4a3d18;border-radius:8px;padding:26px}
+  .rvcard .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);margin-bottom:12px}
   /* media */
   .media{display:grid;grid-template-columns:1fr 1fr;gap:48px}
   .media ul{list-style:none;padding:0;margin:0}
@@ -162,7 +175,7 @@
 
   footer{max-width:1060px;margin:60px auto 0;padding:30px clamp(20px,5vw,40px) 50px;color:var(--faint);font-size:13px;font-family:var(--mono);border-top:1px solid var(--line)}
 
-  @media (max-width:980px){nav ul{display:none}}
+  @media (max-width:1060px){nav ul{display:none}}
   @media (max-width:760px){
     nav ul{display:none}
     .two{grid-template-columns:1fr}
@@ -172,6 +185,7 @@
     .media{grid-template-columns:1fr;gap:28px}
     .stats{grid-template-columns:1fr 1fr}
     .anims{grid-template-columns:1fr}
+    .rv{grid-template-columns:1fr;gap:32px}
     .spot .hero2,.vers{grid-template-columns:1fr}
     .spot .logo,.digits{width:200px;height:200px}
     #lb .box{grid-template-columns:1fr;gap:16px}
@@ -191,6 +205,7 @@
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#rendezvous">Rendez-Vous</a></li>
     <li><a href="#media">Media</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -201,7 +216,7 @@
   <div class="hero-text">
     <div class="kicker">Marie Skłodowska-Curie fellow · University of Amsterdam</div>
     <h1>Tjarda Boekholt</h1>
-    <p>I am a dynamicist solving puzzles in dynamical astronomy: why comets turn chaotic, how moons and planets are shaped by tides and collisions, and how triple stars and black holes interact. To answer these questions I build my own high-precision simulation codes.</p>
+    <p>I am a dynamicist solving puzzles in dynamical astronomy: why comets turn chaotic, how moons and planets are shaped by tides, collisions and resonances, how binary and triple stars evolve, and how black holes merge and grow. To answer these questions I build my own high-precision simulation codes.</p>
   </div>
   <div class="caption">Live simulation: <b>Burrau's Pythagorean three-body problem</b><br>masses 3 : 4 : 5, released from rest</div>
 </header>
@@ -210,10 +225,10 @@
 
 <section id="about">
   <div class="label">About</div>
-  <h2>Gravity, chaos and the limits of prediction</h2>
+  <h2>The gravitational N-body problem</h2>
   <div class="two">
     <div>
-      <p class="lead">Many systems in the Universe are gravitationally chaotic: tiny differences grow exponentially until the future becomes effectively unpredictable. My research asks how far we can trust our simulations of such systems, and what really happens when bodies get close enough to tidally deform, collide or break apart.</p>
+      <p class="lead">I am a numerical dynamicist working on the famous gravitational N-body problem and its applications in astrophysics: from comets, planets and moons in the Solar System and beyond, to binary and triple stars, star clusters and black holes.</p>
       <p>I work on the dynamics of planets, moons, comets, stars and star clusters: why the orbit of comet Halley is chaotic, how a captured asteroid could have formed the moons of Mars, how tides and seasons shape planets, how destabilised triples produce stellar exotica, and how black holes pair up in galactic nuclei. Where existing tools fall short, I develop my own N-body codes, from arbitrary-precision integrators that give converged solutions to chaotic problems, to fast integrators that evolve orbits, spins and body shapes together.</p>
       <p>Since September 2025 I am a Marie Skłodowska-Curie fellow at the Anton Pannekoek Institute for Astronomy, University of Amsterdam, hosted by Prof. Silvia Toonen, with the project <em>PlaneTS: Planets with Tides and Seasons</em>. Before that I was a NASA Postdoctoral Program fellow at NASA Ames Research Center with Prof. Jack Lissauer (2024–2025), and a postdoc at the Rudolf Peierls Centre for Theoretical Physics in Oxford with Prof. Bence Kocsis (2020–2023), working on dynamical formation channels of gravitational-wave sources in AGN. Earlier I worked on tidal dynamics and chaos in planetary systems with Prof. Alexandre Correia in Coimbra and Aveiro (2017–2020), and on the formation of massive black hole seeds at the University of Concepción, Chile (2016–2017).</p>
       <p>I studied astronomy at Leiden, where my MSc project became the arbitrary-precision N-body code Brutus, and where I obtained my PhD, <em>Chaotic Dynamics in N-body Systems</em> (2015), with Prof. Simon Portegies Zwart as promotor and Prof. Douglas Heggie as co-promotor.</p>
@@ -279,14 +294,14 @@
 <section id="software">
   <div class="label">Codes</div>
   <h2>Codes I develop</h2>
-  <p class="lead" style="margin-bottom:48px">Behind the science are my own N-body codes: a tidal code that follows the spins and shapes of bodies, and an arbitrary-precision code that gives converged solutions to chaotic problems.</p>
+  <p class="lead" style="margin-bottom:48px">Behind the science are my own open-source N-body codes: a tidal code that follows the spins and shapes of bodies, and an arbitrary-precision code that gives converged solutions to chaotic problems.</p>
 <div id="tidymess" class="spot">
   <div class="hero2">
     <img class="logo" src="tidymess-logo.jpg" alt="TIDYMESS logo">
     <div>
       <h2 style="margin-bottom:12px">TIDYMESS</h2>
       <div class="acr"><b>TI</b>dal <b>DY</b>namics of <b>M</b>ulti-body <b>E</b>xtra<b>S</b>olar <b>S</b>ystems</div>
-      <p class="lead">I am the lead developer of TIDYMESS, a direct N-body code in which planets, moons and stars are not point masses but deformable, spinning bodies. It integrates orbits, spins and the shapes of bodies self-consistently in one model, so that tides, spin evolution and chaos can be studied side by side, including the regime where orbits are chaotic and tides become non-linear.</p>
+      <p class="lead">I am the developer of TIDYMESS, a direct N-body code in which planets, moons and stars are not point masses but deformable, spinning bodies. It integrates orbits, spins and the shapes of bodies self-consistently in one model, so that tides, spin evolution and chaos with dissipation can be studied side by side, including the regime where orbits are chaotic and tides become non-linear.</p>
       <p style="color:var(--mute)">Developed with Prof. Alexandre Correia. Written in C++, open source, and available as a standalone code and through AMUSE.</p>
       <div class="contact" style="margin-top:18px">
         <a class="btn" href="https://github.com/tidymess-code">GitHub</a>
@@ -336,8 +351,8 @@ v = 0.31943828249996995662988195267589660506294547994450367489584246363007441794
 E = -12.64575131106459059050161575363926042571025918308245018036833445920106882323028362776039288647</div>
     <div>
       <h2 style="margin-bottom:12px">Brutus</h2>
-      <div class="acr">Arbitrary-precision N-body integrator</div>
-      <p class="lead">I am the developer of Brutus, an N-body code that computes converged solutions to chaotic problems. By systematically increasing the numerical accuracy and the number of digits, Brutus finds the solution that no longer changes, which makes it a reference for testing conventional codes and for asking how predictable gravitational systems really are.</p>
+      <div class="acr">Brute-force arbitrary-precision N-body code</div>
+      <p class="lead">I am the developer of Brutus, an N-body code that computes converged solutions to chaotic problems. By systematically increasing the numerical accuracy and the number of digits, Brutus finds the solution that no longer changes. This makes it a reference for testing conventional codes and for asking how predictable gravitational systems really are. Brutus is also a chaos microscope: it reveals the fractal structures hidden in the phase space of chaotic N-body problems.</p>
       <p style="color:var(--mute)">Brutus started as my MSc project in Leiden with Prof. Simon Portegies Zwart, and has been used for the time-reversible Pythagorean problem, the chaos of comet Halley, and fundamentally unpredictable three-body systems.</p>
       <div class="contact" style="margin-top:18px">
         <a class="btn" href="https://ui.adsabs.harvard.edu/abs/2015ComAC...2....2B/abstract">Paper (ComAC 2015)</a>
@@ -352,6 +367,7 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
       <ul>
         <li>Bulirsch–Stoer integration with arbitrary-precision arithmetic (GMP, MPFR)</li>
         <li>Tolerance and word length increased systematically until the solution converges</li>
+        <li>Testing Nagh-Hoch: are conventional N-body simulations statistically reliable even though individual chaotic solutions are not? (Portegies Zwart &amp; Boekholt 2018)</li>
         <li>MPI-parallel force calculation</li>
         <li>Available through AMUSE</li>
       </ul>
@@ -400,7 +416,7 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
     </figure>
     <figure class="yt">
       <div class="frame" data-yt="pYaXknkC_Eo" style="background-image:url('https://i.ytimg.com/vi/pYaXknkC_Eo/hqdefault.jpg')" role="button" tabindex="0" aria-label="Play video: Divergent N-body simulations of a small star cluster"><span class="play"></span></div>
-      <figcaption>Divergent N-body simulations of a small star cluster<p>Two simulations of the same star cluster that start almost identically, and how chaos drives them apart.</p><small>My own visualisation</small></figcaption>
+      <figcaption>Divergent N-body simulations of a small star cluster<p>Three simulations of the same star cluster that start almost identically, and how chaos drives them apart.</p><small>My own visualisation</small></figcaption>
     </figure>
     <figure class="yt">
       <div class="frame" data-yt="FQuRX5d6ZYY" style="background-image:url('https://i.ytimg.com/vi/FQuRX5d6ZYY/hqdefault.jpg')" role="button" tabindex="0" aria-label="Play video: Chaotic dynamics of Halley's Comet"><span class="play"></span></div>
@@ -448,7 +464,7 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
       <div class="im"><img loading="lazy" src="halley.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/halley.png'" alt="Venus, Jupiter and the chaos of comet Halley"></div>
       <figcaption>Venus, Jupiter and the chaos of comet Halley<small>Boekholt et al. 2016</small></figcaption>
     </figure>
-    <figure class="fig" data-t="Statistically equivalent, individually wrong" data-d="An ensemble of 10,000 unstable random triples, each dissolving into a permanent binary plus single. We compare the duration of the interaction, the escaper's direction and speed, and the binary's semi-major axis and eccentricity from a conventional integrator (Hermite) with converged solutions (Brutus). Despite large scatter, the distributions are statistically equivalent (a property called nagh-Hoch; Portegies Zwart &amp; Boekholt 2018)." data-c="Boekholt &amp; Portegies Zwart 2015">
+    <figure class="fig" data-t="Statistically equivalent, individually wrong" data-d="An ensemble of 10,000 unstable random triples, each dissolving into a permanent binary plus single. We compare the duration of the interaction, the escaper's direction and speed, and the binary's semi-major axis and eccentricity from a conventional integrator (Hermite) with converged solutions (Brutus). Despite large scatter, the distributions are statistically equivalent (a property called Nagh-Hoch; Portegies Zwart &amp; Boekholt 2018)." data-c="Boekholt &amp; Portegies Zwart 2015">
       <div class="im"><img loading="lazy" src="naghhoch.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/naghhoch.png'" alt="Statistically equivalent, individually wrong"></div>
       <figcaption>Statistically equivalent, individually wrong<small>Boekholt &amp; Portegies Zwart 2015</small></figcaption>
     </figure>
@@ -571,12 +587,35 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
   </div>
   <h3 style="margin-top:44px">Community</h3>
   <ul class="plain">
-    <li>Initiator of the Lorentz Center workshop <em>TERRA: Tidal Evolution Research Review in Astrophysics</em> (Leiden, 2022), and of a planned N-body workshop in Amsterdam (2027)</li>
+    <li>Initiator of the Lorentz Center workshop <em>TERRA: Tidal Evolution Research Review in Astrophysics</em> (Leiden, 2022), and organiser of <a href="https://tjardaboekholt.github.io/chaotic-rendez-vous-amsterdam/">Chaotic Rendez-Vous IV</a> (Amsterdam, 2027)</li>
     <li>ASPIRE programme, University of Amsterdam: selection committee (2025–), daily supervisor (2026), co-organiser (2027). ASPIRE is a summer school for international MSc students from underprivileged backgrounds</li>
     <li>SOC member and session chair, National Astronomy Meeting 2023 (gravitational-wave astronomy)</li>
     <li>Chair of the weekly Binaries and Triples group meeting in Amsterdam</li>
     <li>Referee for MNRAS, A&amp;A, New Astronomy, Celestial Mechanics and Dynamical Astronomy, and RMxAA</li>
   </ul>
+</section>
+
+<section id="rendezvous">
+  <div class="label">Meetings</div>
+  <h2>Chaotic Rendez-Vous</h2>
+  <div class="rv">
+    <div>
+      <p class="lead">An informal meeting series for researchers working on dynamics and chaos in astronomy: few-body systems, star clusters, planetary systems and comets.</p>
+      <p style="color:var(--mute)">Mornings are for talks, afternoons for working together on new and existing projects, and each meeting invites one or two guest speakers who look at chaos from a different perspective. Attendance is by invitation.</p>
+      <div class="rvcard" style="margin-top:26px">
+        <span class="badge">Next · 8–12 February 2027</span>
+        <h3>Chaotic Rendez-Vous IV · Amsterdam</h3>
+        <p style="color:var(--mute);font-size:15px;margin-bottom:16px">Anton Pannekoek Institute for Astronomy, University of Amsterdam. Organised by Tjarda Boekholt, Simon Portegies Zwart and Silvia Toonen.</p>
+        <a class="btn" href="https://tjardaboekholt.github.io/chaotic-rendez-vous-amsterdam/">Meeting website →</a>
+      </div>
+    </div>
+    <ol class="series">
+      <li><span class="num">I · JUNE 2023</span><span class="where">Edinburgh</span><span class="what">The first meeting</span></li>
+      <li><span class="num">II · SEPTEMBER 2025</span><span class="where">Edinburgh</span><span class="what">A week of open questions, recorded on blackboards each day</span></li>
+      <li><span class="num">III · FEBRUARY 2026</span><span class="where">Trieste</span><span class="what">Held as the IFPU workshop <em>Chaos and Nonlinearity in Dynamical Astronomy</em></span></li>
+      <li class="now"><span class="num">IV · FEBRUARY 2027</span><span class="where"><a href="https://tjardaboekholt.github.io/chaotic-rendez-vous-amsterdam/">Amsterdam</a></span><span class="what">Organised by me, 8–12 February 2027</span></li>
+    </ol>
+  </div>
 </section>
 
 <section id="media">
@@ -602,7 +641,6 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
         <li><a href="https://www.forbes.com/sites/fernandezelizabeth/2020/04/02/what-does-it-take-for-time-to-move-in-two-directions/">What does it take for time to move in two directions?</a><span>Forbes</span></li>
         <li><a href="https://www.newscientist.com/article/2239097-even-a-computer-the-size-of-the-universe-cant-predict-everything/">Even a computer the size of the universe can't predict everything</a><span>New Scientist</span></li>
         <li><a href="https://www.sciencenews.org/article/quantum-mechanics-some-black-hole-orbits-impossible-predict">Quantum mechanics means some black hole orbits are impossible to predict</a><span>Science News</span></li>
-        <li><a href="https://now.northropgrumman.com/from-a-black-holes-orbit-chaos-erupts/">From a black hole's orbit, chaos erupts</a><span>Now</span></li>
         <li><a href="https://www.sciencenews.org/article/astronomers-cant-figure-out-why-some-black-holes-got-so-big-so-fast">Astronomers can't figure out why some black holes got so big so fast</a><span>Science News</span></li>
         <li><a href="https://www.discovermagazine.com/the-sciences/venus-is-messing-with-halleys-comet">Venus is messing with Halley's comet</a><span>Discover</span></li>
         <li><a href="https://astronomynow.com/2016/07/01/chaotic-orbit-of-comet-halley-explained/">Chaotic orbit of comet Halley explained</a><span>Astronomy Now</span></li>
@@ -613,8 +651,7 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
 
 <section id="contact">
   <div class="label">Contact</div>
-  <h2>Get in touch</h2>
-  <p class="lead">I'm always happy to talk about chaos, tides, collisions or N-body methods, and about collaborations.</p>
+  <h2>Contact and links</h2>
   <div class="contact">
     <a class="btn" href="mailto:t.c.n.boekholt@uva.nl">t.c.n.boekholt@uva.nl</a>
     <a class="btn" href="https://www.linkedin.com/in/tjarda-boekholt">LinkedIn</a>
