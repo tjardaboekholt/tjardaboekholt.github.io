@@ -118,6 +118,22 @@
   .stats span{font-size:14px;color:var(--mute)}
   ul.plain{padding-left:18px;color:var(--mute);font-size:15.5px}
   ul.plain li{margin:8px 0}
+
+  /* tidymess spotlight */
+  #tidymess .hero2{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-bottom:44px}
+  #tidymess .logo{width:300px;height:300px;border-radius:10px;background:#000;border:1px solid var(--line);display:block}
+  #tidymess .acr{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;margin-bottom:14px}
+  #tidymess .acr b{color:#c2703b;font-weight:400}
+  .vers{display:grid;grid-template-columns:1fr 1.5fr;gap:22px}
+  .ver{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:26px 26px 22px}
+  .ver.new{border-color:#5a3820;background:linear-gradient(160deg,#1a130e,var(--bg2) 55%)}
+  .ver .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-bottom:12px}
+  .ver.new .badge{border-color:#c2703b;color:#e08a4f}
+  .ver ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+  .ver li{margin:7px 0}
+  .ver li b{color:var(--ink);font-weight:500}
+  .ver .links{margin-top:16px;font-family:var(--mono);font-size:14px}
+  .ver .links a{margin-right:18px}
   /* media */
   .media{display:grid;grid-template-columns:1fr 1fr;gap:48px}
   .media ul{list-style:none;padding:0;margin:0}
@@ -134,6 +150,8 @@
     ol.pubs li{grid-template-columns:1fr;gap:4px}
     .media{grid-template-columns:1fr;gap:28px}
     .stats{grid-template-columns:1fr 1fr}
+    #tidymess .hero2,.vers{grid-template-columns:1fr}
+    #tidymess .logo{width:200px;height:200px}
     #lb .box{grid-template-columns:1fr;gap:16px}
     #lb .pic img{max-height:50vh}
     .caption{display:none}
@@ -147,8 +165,9 @@
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
+    <li><a href="#tidymess">TIDYMESS</a></li>
     <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#software">Software</a></li>
+    <li><a href="#software">Codes</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#teaching">Teaching</a></li>
     <li><a href="#media">Media</a></li>
@@ -236,6 +255,55 @@
   </div>
 </section>
 
+<section id="tidymess">
+  <div class="label">Flagship code</div>
+  <div class="hero2">
+    <img class="logo" src="tidymess-logo.jpg" alt="TIDYMESS logo">
+    <div>
+      <h2 style="margin-bottom:12px">TIDYMESS</h2>
+      <div class="acr"><b>TI</b>dal <b>DY</b>namics of <b>M</b>ulti-body <b>E</b>xtra<b>S</b>olar <b>S</b>ystems</div>
+      <p class="lead">I am the lead developer of TIDYMESS, a direct N-body code in which planets, moons and stars are not point masses but deformable, spinning bodies. It integrates orbits, spins and the shapes of bodies self-consistently in one model, so that tides, spin evolution and chaos can be studied side by side, including the regime where orbits are chaotic and tides become non-linear.</p>
+      <p style="color:var(--mute)">Developed with Prof. Alexandre Correia. Written in C++, open source, and available as a standalone code and through AMUSE.</p>
+      <div class="contact" style="margin-top:18px">
+        <a class="btn" href="https://github.com/tidymess-code">GitHub</a>
+        <a class="btn" href="https://doi.org/10.1093/mnras/stad1133">v1 paper (MNRAS 2023)</a>
+        <a class="btn" href="https://ui.adsabs.harvard.edu/abs/2023ascl.soft06004B/abstract">ASCL</a>
+      </div>
+    </div>
+  </div>
+  <div class="vers">
+    <div class="ver">
+      <span class="badge">v1 · released 2023</span>
+      <h3>The tidal N-body core</h3>
+      <ul>
+        <li>Direct N-body integration of orbits, spins and inertia tensors</li>
+        <li>Bodies deform into ellipsoids under tidal and centrifugal forces</li>
+        <li>Creep deformation law, parametrised by fluid Love numbers and relaxation times, covering both weak and strong tidal regimes</li>
+        <li>Built for chaotic systems with non-linear tides</li>
+        <li>Standalone C++ package, also available through AMUSE</li>
+      </ul>
+      <div class="links"><a href="https://doi.org/10.1093/mnras/stad1133">Boekholt &amp; Correia 2023</a></div>
+    </div>
+    <div class="ver new">
+      <span class="badge">v2 · coming soon</span>
+      <h3>New integrators and physics</h3>
+      <ul>
+        <li><b>Integrators:</b> complete families of 2nd-order splittings with force-gradient and Wisdom–Holman bases, plus higher-order SABA2/SBAB2 hybrids</li>
+        <li><b>Relativity:</b> post-Newtonian dynamics alongside the tidal models</li>
+        <li><b>Collisions:</b> a generic collision model producing remnants and debris, from gentle mergers to hit-and-run and disruptive impacts</li>
+        <li><b>Disruption:</b> tidal disruption at the Roche limit and centrifugal breakup of fast rotators</li>
+        <li><b>Binary stars:</b> mass transfer through Roche lobe overflow</li>
+        <li><b>Debris:</b> collisional damping, letting debris clouds settle into discs</li>
+        <li><b>Stars and environments:</b> magnetic braking, migration and external potentials</li>
+        <li><b>Performance:</b> an OpenMP-parallel version for many-body runs</li>
+        <li><b>Robustness:</b> bit-exact restarts and continuation, HDF5 output and Python analysis tools</li>
+        <li>Open source under the Apache 2.0 licence</li>
+      </ul>
+      <div class="links"><span style="color:var(--faint)">Boekholt &amp; Correia, TIDYMESS 2 (in preparation)</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="gallery">
   <div class="label">Gallery</div>
   <h2>Figures from my work</h2>
@@ -278,14 +346,7 @@
 
 <section id="software">
   <div class="label">Software</div>
-  <h2>Codes</h2>
-  <div class="code">
-    <div class="name">TIDYMESS<small>Tides · spins · shapes</small></div>
-    <div>
-      <p><em>TIdal DYnamics of Multi-body ExtraSolar Systems.</em> A direct N-body code that integrates orbits, spins and inertia tensors together, with bodies that deform under tidal and centrifugal forces following a creep model. It is aimed at the regime where orbits are chaotic and tides are non-linear. A major new version with collisions, debris and parallel force calculations is in development.</p>
-      <div class="links"><a href="https://github.com/tidymess-code">GitHub</a><a href="https://doi.org/10.1093/mnras/stad1133">paper</a><a href="https://ui.adsabs.harvard.edu/abs/2023ascl.soft06004B/abstract">ASCL</a></div>
-    </div>
-  </div>
+  <h2>Other codes</h2>
   <div class="code">
     <div class="name">Brutus<small>Arbitrary precision</small></div>
     <div>
