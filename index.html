@@ -23,8 +23,8 @@
   nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
       padding:14px clamp(20px,5vw,60px);background:linear-gradient(var(--bg),rgba(7,9,15,0));}
   nav .brand{font-family:var(--serif);font-size:18px;color:var(--ink);letter-spacing:.02em}
-  nav ul{list-style:none;display:flex;gap:clamp(12px,2.5vw,28px);margin:0;padding:0}
-  nav ul a{color:var(--mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  nav ul{list-style:none;display:flex;gap:clamp(10px,1.8vw,24px);margin:0;padding:0}
+  nav ul a{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
   nav ul a:hover{color:var(--ink);text-decoration:none}
 
   /* hero */
@@ -120,13 +120,18 @@
   ul.plain li{margin:8px 0}
 
   /* tidymess spotlight */
-  #tidymess .hero2{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-bottom:44px}
-  #tidymess .logo{width:300px;height:300px;border-radius:10px;background:#000;border:1px solid var(--line);display:block}
-  #tidymess .acr{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;margin-bottom:14px}
-  #tidymess .acr b{color:#c2703b;font-weight:400}
+  .spot .hero2{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-bottom:44px}
+  .spot .logo{width:300px;height:300px;border-radius:10px;background:#000;border:1px solid var(--line);display:block}
+  .spot .acr{font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.06em;margin-bottom:14px}
+  .spot .acr b{color:#c2703b;font-weight:400}
   .vers{display:grid;grid-template-columns:1fr 1.5fr;gap:22px}
   .ver{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:26px 26px 22px}
   .ver.new{border-color:#5a3820;background:linear-gradient(160deg,#1a130e,var(--bg2) 55%)}
+  #brutus .ver.new{border-color:#24406b;background:linear-gradient(160deg,#0f1828,var(--bg2) 55%)}
+  #brutus .ver.new .badge{border-color:var(--a2);color:var(--a2)}
+  .digits{width:300px;height:300px;border-radius:10px;background:#000;border:1px solid var(--line);font-family:var(--mono);font-size:13px;line-height:1.55;color:#6fa8ff;padding:26px 22px;overflow:hidden;position:relative;word-break:break-all;white-space:pre-wrap}
+  .digits b{display:block;font-weight:400;font-size:30px;color:var(--ink);letter-spacing:.08em;margin-bottom:14px}
+  .digits::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(0,0,0,0),#000)}
   .ver .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-bottom:12px}
   .ver.new .badge{border-color:#c2703b;color:#e08a4f}
   .ver ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
@@ -142,6 +147,7 @@
 
   footer{max-width:1060px;margin:60px auto 0;padding:30px clamp(20px,5vw,40px) 50px;color:var(--faint);font-size:13px;font-family:var(--mono);border-top:1px solid var(--line)}
 
+  @media (max-width:1100px){nav ul{display:none}}
   @media (max-width:760px){
     nav ul{display:none}
     .two{grid-template-columns:1fr}
@@ -150,8 +156,8 @@
     ol.pubs li{grid-template-columns:1fr;gap:4px}
     .media{grid-template-columns:1fr;gap:28px}
     .stats{grid-template-columns:1fr 1fr}
-    #tidymess .hero2,.vers{grid-template-columns:1fr}
-    #tidymess .logo{width:200px;height:200px}
+    .spot .hero2,.vers{grid-template-columns:1fr}
+    .spot .logo,.digits{width:200px;height:200px}
     #lb .box{grid-template-columns:1fr;gap:16px}
     #lb .pic img{max-height:50vh}
     .caption{display:none}
@@ -166,8 +172,9 @@
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#tidymess">TIDYMESS</a></li>
-    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#brutus">Brutus</a></li>
     <li><a href="#software">Codes</a></li>
+    <li><a href="#gallery">Gallery</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#teaching">Teaching</a></li>
     <li><a href="#media">Media</a></li>
@@ -255,7 +262,7 @@
   </div>
 </section>
 
-<section id="tidymess">
+<section id="tidymess" class="spot">
   <div class="label">Flagship code</div>
   <div class="hero2">
     <img class="logo" src="tidymess-logo.jpg" alt="TIDYMESS logo">
@@ -304,6 +311,70 @@
   </div>
 </section>
 
+<section id="brutus" class="spot">
+  <div class="label">Precision code</div>
+  <div class="hero2">
+    <div class="digits" aria-hidden="true"><b>brutus</b>x = 0.6233135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276
+y = -0.866025403784438646763723170752936183471402626905190314027903489725966508454400018540573093378
+v = 0.3194382824999699566298819526758966050629454799445036748958424636300744179482578427734877726255
+E = -12.64575131106459059050161575363926042571025918308245018036833445920106882323028362776039288647</div>
+    <div>
+      <h2 style="margin-bottom:12px">Brutus</h2>
+      <div class="acr">Arbitrary-precision N-body integrator</div>
+      <p class="lead">I am the developer of Brutus, an N-body code that computes converged solutions to chaotic problems. By systematically increasing the numerical accuracy and the number of digits, Brutus finds the solution that no longer changes, which makes it a reference for testing conventional codes and for asking how predictable gravitational systems really are.</p>
+      <p style="color:var(--mute)">Brutus started as my MSc project in Leiden with Prof. Simon Portegies Zwart, and has been used for the time-reversible Pythagorean problem, the chaos of comet Halley, and fundamentally unpredictable three-body systems.</p>
+      <div class="contact" style="margin-top:18px">
+        <a class="btn" href="https://ui.adsabs.harvard.edu/abs/2015ComAC...2....2B/abstract">Paper (ComAC 2015)</a>
+        <a class="btn" href="https://amuse.readthedocs.io/">via AMUSE</a>
+      </div>
+    </div>
+  </div>
+  <div class="vers">
+    <div class="ver">
+      <span class="badge">v1 · released 2015</span>
+      <h3>Converged chaotic solutions</h3>
+      <ul>
+        <li>Bulirsch–Stoer integration with arbitrary-precision arithmetic (GMP, MPFR)</li>
+        <li>Tolerance and word length increased systematically until the solution converges</li>
+        <li>MPI-parallel force calculation</li>
+        <li>Available through AMUSE</li>
+      </ul>
+      <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2015ComAC...2....2B/abstract">Boekholt &amp; Portegies Zwart 2015</a></div>
+    </div>
+    <div class="ver new">
+      <span class="badge">v2 · in preparation</span>
+      <h3>Relativity, speed and adaptivity</h3>
+      <ul>
+        <li><b>Post-Newtonian integrators:</b> relativistic dynamics at arbitrary precision</li>
+        <li><b>Parallel:</b> OpenMP parallelisation with results bitwise identical to a serial run, for any number of threads</li>
+        <li><b>Adaptive precision:</b> the number of digits adapts to what the calculation needs</li>
+        <li><b>Optimisations:</b> faster arbitrary-precision force kernels and step control</li>
+        <li><b>Restarts:</b> interrupted or finished runs can be continued, bitwise identical to an uninterrupted run</li>
+        <li><b>Output:</b> snapshots that keep every digit used in the calculation, with Python tools to read them</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="software">
+  <div class="label">Software</div>
+  <h2>Other codes</h2>
+  <div class="code">
+    <div class="name">Sakura<small>Kepler splitting</small></div>
+    <div>
+      <p>An N-body integrator based on a Keplerian Hamiltonian splitting: the system is advanced through exact two-body (Kepler) solutions, which makes close encounters and hierarchical systems accurate.</p>
+      <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2014MNRAS.440..719G/abstract">paper</a></div>
+    </div>
+  </div>
+  <div class="code">
+    <div class="name">AMUSE<small>Multi-physics</small></div>
+    <div>
+      <p>The Astrophysical Multipurpose Software Environment couples gravitational dynamics, stellar evolution, hydrodynamics and radiative transfer codes. I am a contributing developer and user, and Brutus and TIDYMESS are available through it.</p>
+      <div class="links"><a href="https://amuse.readthedocs.io/">AMUSE</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="gallery">
   <div class="label">Gallery</div>
   <h2>Figures from my work</h2>
@@ -341,32 +412,6 @@
       <div class="im"><img loading="lazy" src="naghhoch.png" onerror="this.onerror=null;this.src='https://www.physics.ox.ac.uk/sites/default/files/styles/scale_1920x1920/public/image-gallery/naghhoch.png'" alt="Statistically equivalent, individually wrong"></div>
       <figcaption>Statistically equivalent, individually wrong<small>Boekholt &amp; Portegies Zwart 2015</small></figcaption>
     </figure>
-  </div>
-</section>
-
-<section id="software">
-  <div class="label">Software</div>
-  <h2>Other codes</h2>
-  <div class="code">
-    <div class="name">Brutus<small>Arbitrary precision</small></div>
-    <div>
-      <p>A Bulirsch–Stoer N-body integrator with arbitrary-precision arithmetic, started as my MSc project. By systematically increasing precision and accuracy it delivers converged solutions to chaotic N-body problems, which serve as a reference for testing conventional double-precision codes.</p>
-      <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2015ComAC...2....2B/abstract">paper</a><a href="https://amuse.readthedocs.io/">via AMUSE</a></div>
-    </div>
-  </div>
-  <div class="code">
-    <div class="name">Sakura<small>Kepler splitting</small></div>
-    <div>
-      <p>An N-body integrator based on a Keplerian Hamiltonian splitting: the system is advanced through exact two-body (Kepler) solutions, which makes close encounters and hierarchical systems accurate.</p>
-      <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2014MNRAS.440..719G/abstract">paper</a></div>
-    </div>
-  </div>
-  <div class="code">
-    <div class="name">AMUSE<small>Multi-physics</small></div>
-    <div>
-      <p>The Astrophysical Multipurpose Software Environment couples gravitational dynamics, stellar evolution, hydrodynamics and radiative transfer codes. I am a contributing developer and user, and Brutus and TIDYMESS are available through it.</p>
-      <div class="links"><a href="https://amuse.readthedocs.io/">AMUSE</a></div>
-    </div>
   </div>
 </section>
 
