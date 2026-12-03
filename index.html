@@ -147,7 +147,7 @@
 
   footer{max-width:1060px;margin:60px auto 0;padding:30px clamp(20px,5vw,40px) 50px;color:var(--faint);font-size:13px;font-family:var(--mono);border-top:1px solid var(--line)}
 
-  @media (max-width:1100px){nav ul{display:none}}
+  @media (max-width:980px){nav ul{display:none}}
   @media (max-width:760px){
     nav ul{display:none}
     .two{grid-template-columns:1fr}
@@ -171,9 +171,7 @@
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
-    <li><a href="#tidymess">TIDYMESS</a></li>
-    <li><a href="#brutus">Brutus</a></li>
-    <li><a href="#software">Codes</a></li>
+        <li><a href="#software">Codes</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#teaching">Teaching</a></li>
@@ -262,8 +260,11 @@
   </div>
 </section>
 
-<section id="tidymess" class="spot">
-  <div class="label">Flagship code</div>
+<section id="software">
+  <div class="label">Codes</div>
+  <h2>Codes I develop</h2>
+  <p class="lead" style="margin-bottom:48px">Behind the science are my own N-body codes: a tidal code that follows the spins and shapes of bodies, and an arbitrary-precision code that gives converged solutions to chaotic problems.</p>
+<div id="tidymess" class="spot">
   <div class="hero2">
     <img class="logo" src="tidymess-logo.jpg" alt="TIDYMESS logo">
     <div>
@@ -309,10 +310,9 @@
       <div class="links"><span style="color:var(--faint)">Boekholt &amp; Correia, TIDYMESS 2 (in preparation)</span></div>
     </div>
   </div>
-</section>
-
-<section id="brutus" class="spot">
-  <div class="label">Precision code</div>
+</div>
+  <div style="height:72px"></div>
+<div id="brutus" class="spot">
   <div class="hero2">
     <div class="digits" aria-hidden="true"><b>brutus</b>x = 0.6233135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276
 y = -0.866025403784438646763723170752936183471402626905190314027903489725966508454400018540573093378
@@ -354,11 +354,8 @@ E = -12.645751311064590590501615753639260425710259183082450180368334459201068823
       </ul>
     </div>
   </div>
-</section>
-
-<section id="software">
-  <div class="label">Software</div>
-  <h2>Other codes</h2>
+</div>
+  <h3 class="sub" style="margin-top:72px">Other codes</h3>
   <div class="code">
     <div class="name">Sakura<small>Kepler splitting</small></div>
     <div>
